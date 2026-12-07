@@ -94,8 +94,8 @@ ufmt, seqid, avl, bptree, grc20, and more). Each failure was shrunk to a
 minimal repro:
 
 1. `ufmt.Sprintf("%x", []byte{...})` prints "(unhandled)" although the docs
-   promise it works (doc mismatch).
-2. Minor: a zero-amount grc20 transfer adds a phantom known account.
+   promise it works (doc mismatch). Filed: gnolang/gno#6583.
+2. Minor: a zero-amount grc20 transfer adds a phantom known account. Filed: gnolang/gno#6584.
 
 Three more findings, in packages that gno.land mainnet genesis is built from,
 were reported privately to the Gno security team on 2026-12-07, as its

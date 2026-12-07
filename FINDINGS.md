@@ -19,7 +19,7 @@ security policy asks. Details will be added here once fixes are deployed.
 ## 1. ufmt.Sprintf("%x", []byte) is documented but "(unhandled)" (doc mismatch)
 
 The Sprintf doc says %x supports "uint8, []uint8, [32]uint8"; writeHex only
-has a uint8 case. Even the empty slice fails. Test: TestFindingUfmtHexBytes.
+has a uint8 case. Even the empty slice fails. Test: TestFindingUfmtHexBytes. Filed: gnolang/gno#6583.
 
 ## 2. grc20 zero-amount transfers create phantom known accounts (minor)
 
@@ -28,4 +28,4 @@ Transfer, TransferFrom or Mint stores a 0-balance entry for the receiver,
 so KnownAccounts() and HasAddr() depend on call history. Shrunk:
 transferFrom(owner 0, spender 0, to 1, amount 0) -> KnownAccounts = 1 while
 no account holds tokens. Balances, allowances and supply matched the model.
-Test: TestFindingGRC20ZeroAccounts.
+Test: TestFindingGRC20ZeroAccounts. Filed: gnolang/gno#6584.
