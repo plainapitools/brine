@@ -11,6 +11,10 @@ thought of. Go has `testing/quick` and fuzzing; the Gno `examples/` tree has
 no property-testing package (checked: no QuickCheck-style library, and the
 `testing` fuzz helper is not a generator/shrinker kit). Brine fills that gap.
 
+## Demo video
+
+https://youtu.be/kg1FArFdlXs (82 s)
+
 ## Live on the Gno testnet (onyx-1)
 
 - Package: `gno.land/p/g17hq5aqqkt0lf2prx2x0lcy9zljg3v6rvm583l0/brine/v0` (addpkg tx `BZQRTsC5Ldo1g5u0chW8aGTy9cE9vRl/PDj4cJx4Jds=`)
