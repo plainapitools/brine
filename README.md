@@ -27,8 +27,17 @@ the shrunk counterexample. The quick start below uses the short path
 
 ## Quick start
 
+Put this in any `*_test.gno` file (checked: it runs verbatim under `gno test`):
+
 ```go
-import "gno.land/p/brine/v0"
+package mypkg
+
+import (
+	"errors"
+	"testing"
+
+	"gno.land/p/brine/v0"
+)
 
 func TestAddCommutes(t *testing.T) {
 	brine.Run(t,
@@ -46,6 +55,21 @@ func TestAddCommutes(t *testing.T) {
 
 A property gets one value per generator and returns `nil` (holds) or an error
 (broken). A panic counts as broken too.
+
+When a property breaks, Brine prints the shrunk case and a replay line. For
+"fail when `n >= 5000`" over `brine.Int(0, 1000000)` it prints:
+
+```
+FAILED after 6 cases (seed 6)
+  original: [634259]
+  shrunk:   [5000]  (15 shrink steps, 95 tried)
+  because:  too big
+  replay:   brine.Config{Seed: 6, Size: 2, Runs: 1}
+```
+
+To use the deployed package from your own code, import
+`gno.land/p/g17hq5aqqkt0lf2prx2x0lcy9zljg3v6rvm583l0/brine/v0`. In this repo
+the same package is `gno.land/p/brine/v0`.
 
 ## Generators
 
